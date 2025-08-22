@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-4" style="background-color: #f0f0f0; border-radius: 8px; padding:20px;">
+    <div class="row">
+        <div class="col-md-6 m-auto">
+            <a href="{{ url_for('books') }}" class="btn btn-dark mb-3">
+                &lt;&lt; Voltar para todos os livros
+            </a>
+            <div class="card">
+                {% if book.thumbnail %}
+                <img src="{{ book.thumbnail }}" class="card-img-top" alt="Capa do livro">
+                {% endif %}
+                <div class="card-body">
+                    <h3 class="card-title">{{ book.title }}</h3>
+                    <p><strong>Autores:</strong> {{ book.authors | join(', ') }}</p>
+                    <p><strong>Ano de publicação:</strong> {{ book.publishedDate }}</p>
+                    <p>{{ book.description }}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

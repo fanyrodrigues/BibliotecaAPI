@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="books-container">
+    <h2>{% if query %}Resultados para "{{ query }}"{% else %}Catálogo de Livros{% endif %}</h2>
+    <!-- minha barra de pesquisa : <3 -->
+    <div class="local-search">
+        <form action="/books" method="get">
+            <div class="search-input-group">
+                <input type="text" name="q" placeholder="Digite título, autor ou palavra-chave..." value="{{ query if query else '' }}">
+                <button type="submit">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 21L15 15M17 10C17 13.866 13.866 17 10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    Buscar
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="book-grid">
+        {% for book in books %}
+        <div class="book-card">
+            {% if book.thumbnail %}
+                <img src="{{ book.thumbnail }}" alt="Capa do livro: {{ book.title }}" class="book-cover">
+            {% else %}
+                <div class="no-cover">
+                    <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M4 19.5C4 18.837 4.26339 18.2011 4.73223 17.7322C5.20107 17.2634 5.83696 17 6.5 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M6.5 2H20V22H6.5C5.83696 22 5.20107 21.7366 4.73223 21.2678C4.26339 20.7989 4 20.163 4 19.5V4.5C4 3.83696 4.26339 3.20107 4.73223 2.73223C5.20107 2.26339 5.83696 2 6.5 2V2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+            {% endif %}
+            <div class="book-info">
+                <h3 class="book-title">{{ book.title }}</h3>
+                <p class="book-authors"><strong>Autores:</strong> {{ book.authors | join(', ') }}</p>
+                <p class="book-year"><strong>Ano:</strong> {{ book.publishedDate }}</p>
+                <p class="book-description">
+                    {% if book.description %}
+                        {{ book.description|truncate(150) }}
+                    {% else %}
+                        Descrição não disponível.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+        {% else %}
+        <div class="no-results">
+            <svg width="80" height="80" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M15 9L9 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 9L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <h3>Nenhum livro encontrado</h3>
+            <p>{% if query %}Não encontramos resultados para "{{ query }}"{% else %}Nenhum livro disponível no momento.{% endif %}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<style>
+   
+    .books-container {
+        background-color: white;
+        border-radius: 8px;
+        padding: 2rem;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin-bottom: 2rem;
+    }
+
+    .books-container h2 {
+        color: #8D7A52;
+        margin-bottom: 1.5rem;
+        text-align: center;
+        font-size: 1.8rem;
+    }
+
+    /* Barra de pesquisa local */
+    .local-search {
+        margin-bottom: 2rem;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .search-input-group {
+        display: flex;
+        width: 100%;
+    }
+
+    .search-input-group input {
+        flex: 1;
+        padding: 0.8rem 1.2rem;
+        border: 2px solid #ddd;
+        border-radius: 50vw;
+        font-size: 1rem;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    .search-input-group input:focus {
+        border-color: #043739;
+    }
+
+    .search-input-group button {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0 1.5rem;
+        background-color: #073d3b;
+        color: white;
+        border: none;
+        border-radius: 50vw;
+        cursor: pointer;
+        font-weight: 600;
+        transition: background-color 0.3s;
+    }
+
+    .search-input-group button:hover {
+        background-color: #043545;
+    }
+
+    /* Grid de livros */
+    .book-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .book-card {
+        border: 1px solid #eaeaea;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: white;
+    }
+
+    .book-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .book-cover {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .no-cover {
+        height: 200px;
+        background-color: #f8f9fa;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        border-bottom: 1px solid #eaeaea;
+    }
+
+    .book-info {
+        padding: 1.2rem;
+    }
+
+    .book-title {
+        font-size: 1.1rem;
+        margin-bottom: 0.7rem;
+        color: #333;
+        line-height: 1.3;
+    }
+
+    .book-authors, .book-year {
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+    .book-description {
+        font-size: 0.85rem;
+        color: #777;
+        line-height: 1.4;
+        margin-top: 0.7rem;
+    }
+
+    .no-results {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 3rem;
+        color: #6c757d;
+    }
+
+    .no-results svg {
+        margin-bottom: 1rem;
+        color: #dee2e6;
+    }
+
+    .no-results h3 {
+        margin-bottom: 0.5rem;
+        color: #495057;
+    }
+
+    /* Responsividade */
+    @media (max-width: 768px) {
+        .books-container {
+            padding: 1.5rem;
+        }
+        
+        .book-grid {
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        }
+    }
+
+    @media (max-width: 576px) {
+        .books-container {
+            padding: 1rem;
+        }
+        
+        .book-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .search-input-group button span {
+            display: none;
+        }
+        
+        .search-input-group button {
+            padding: 0 1rem;
+        }
+    }
+</style>
+{% endblock content %}

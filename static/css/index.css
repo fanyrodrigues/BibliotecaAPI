@@ -1,0 +1,102 @@
+/* Reset geral */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fundo do site */
+body {
+    background-color: #bdd3d6; /* tom suave de verde-acinzentado */
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Título "Biblioteca Digital" */
+h1.title {
+    font-family: 'Cinzel', serif;   /* fonte medieval */
+    font-size: 2.8rem;
+    font-weight: bold;
+    color: #8D7A52; /* dourado envelhecido */
+    margin-left: 20px;
+    margin-top: 10px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Menu de navegação */
+nav {
+    display: flex;
+    gap: 2rem;
+    margin: 10px 0;
+}
+
+nav a {
+    text-decoration: none;
+    color: #3d2b1f;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    background-color: #e6d5b8;
+    color: #5c4033;
+}
+
+/* Título "Catálogo de Livros" */
+h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    color: #090c51;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Caixa de pesquisa */
+input[type="text"] {
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 20px;
+    width: 250px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input[type="text"]:focus {
+    border-color: #023C45;
+}
+
+/* Botão */
+button, input[type="submit"] {
+    background-color: #023C45;
+    color: #FFD700;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #144a44;
+    transform: scale(1.05);
+}
+
+/* Footer fixo */
+footer {
+    background-color: #023C45;
+    color: #FFD700;
+    text-align: center;
+    padding: 1.2rem;
+    margin-top: auto;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
